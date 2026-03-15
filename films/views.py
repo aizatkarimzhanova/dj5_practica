@@ -20,7 +20,7 @@ def film_detail_api_view(request, id):
 @api_view(['GET'])
 def film_list_api_view(request):
     #1 collect films (QuerySet)
-    films = Film.objects.all()
+    films = Film.objects.select_related('director').prefetch_related('genres', 'review').all()
 
 
     #2 Serialize films
